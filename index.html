@@ -89,7 +89,68 @@ tr.data-row{cursor:pointer}tr.data-row:hover{background:#f4f8fb}
 .content-list{margin:5px 0 8px;padding-left:19px;color:#334b5e;font-size:12px;line-height:1.5}
 .content-list li{margin:4px 0}
 .filter-note{margin:-3px 2px 11px;line-height:1.5}
-@media(max-width:1180px){.graph-layout{grid-template-columns:1fr}.detail{max-height:none;min-height:unset}.metrics-grid{grid-template-columns:1fr 1fr}}
+.importance-kpis{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;margin:0 0 12px}
+.importance-kpi{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.importance-kpi b{display:block;color:var(--navy);font-size:23px;line-height:1.15}
+.importance-kpi span{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.importance-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:12px;align-items:stretch}
+.importance-card{padding:15px;min-width:0}
+.importance-card h3{margin:0 0 7px;color:var(--navy);font-size:13px}
+.importance-card>p{margin:0 0 10px;color:var(--muted);font-size:11px;line-height:1.5}
+.importance-chart{display:block;width:100%;height:auto;min-height:300px;background:linear-gradient(180deg,#fff,#fbfcfd);border:1px solid #e6edf2;border-radius:9px}
+.importance-chart text{font-family:inherit}
+.importance-chart .axis{stroke:#8193a2;stroke-width:1}
+.importance-chart .gridline{stroke:#e8eef3;stroke-width:1;stroke-dasharray:3 4}
+.importance-chart .point{cursor:pointer;stroke:#fff;stroke-width:1.5;transition:opacity .15s}
+.importance-chart .point:hover{stroke:#18364d;stroke-width:2.5}
+.rank-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.rank-head select{height:32px;max-width:240px;border:1px solid #cbd7e2;border-radius:7px;padding:0 8px;background:#fff;color:#243b50;font:inherit;font-size:11px}
+.rank-table-wrap{max-height:455px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.rank-table{font-size:11px}
+.rank-table th{position:sticky;top:0}
+.rank-table td{padding:7px 8px}
+.rank-table tr{cursor:pointer}
+.rank-table tr:hover{background:#f2f7fa}
+.importance-week-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.week-rank-list{display:grid;gap:0}
+.week-rank-row{display:grid;grid-template-columns:88px minmax(0,1fr) 48px;gap:7px;align-items:center;padding:7px 2px;border-bottom:1px solid #edf1f4;text-align:left;background:transparent;border-left:0;border-right:0;border-top:0;width:100%;cursor:pointer;color:#334b5e}
+.week-rank-row:hover{background:#f5f8fa}
+.week-rank-row b{font-size:10px;color:#2b5a78}
+.week-rank-row span{font-size:10px;line-height:1.3}
+.week-rank-row strong{text-align:right;font-size:10px;color:#29485e}
+.level-legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.path-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;align-items:start}
+.path-graph-card{padding:12px;min-width:0}
+.path-scroll{overflow:auto;border:1px solid #e3eaf0;border-radius:9px;background:radial-gradient(circle at 50% 45%,#fff,#f8fafc 75%);max-height:760px}
+.path-svg{display:block;width:1880px;max-width:none;height:auto}
+.path-svg text{font-family:inherit}
+.path-node{cursor:pointer;transition:opacity .15s}
+.path-node rect{stroke-width:1.5}
+.path-node.selected rect{stroke:#d58a2a;stroke-width:3}
+.path-node text{pointer-events:none}
+.path-edge{fill:none;stroke:#6f8494;stroke-width:1.4;opacity:.3;marker-end:url(#pathArrow)}
+.path-edge.same-level{stroke:#bd8b4b;stroke-dasharray:5 4;marker-end:url(#pathArrowSame)}
+.path-edge.route{stroke:#168b8b;stroke-width:2.7;opacity:.95}
+.path-edge.route.same-level{stroke:#bd8b4b;marker-end:url(#pathArrowSame)}
+.path-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px;padding:9px 2px 0}
+.path-legend span{display:inline-flex;align-items:center;gap:5px}
+.path-line-key{width:22px;height:2px;background:#6f8494;display:inline-block}
+.path-line-key.dashed{height:0;border-top:2px dashed #bd8b4b;background:none}
+.path-node-key{width:10px;height:10px;border-radius:3px;background:#d58a2a;display:inline-block}
+.path-detail{padding:15px;min-height:480px;max-height:760px;overflow:auto}
+.path-detail .metric-pills{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.path-detail .metric-pills span{font-size:10px;background:#eef3f7;color:#415c70;border-radius:999px;padding:5px 7px;font-weight:700}
+.path-course-list{display:grid;gap:5px}
+.path-course-link{border:1px solid #e2e9ef;background:#f8fafc;text-align:left;border-radius:7px;padding:7px 9px;cursor:pointer;color:#284d67;font-size:11px}
+.path-course-link:hover{border-color:#8daabd;background:#eff5f8}
+.path-week-list{display:grid;gap:4px;max-height:310px;overflow:auto}
+.path-week-link{display:grid;grid-template-columns:82px 1fr 45px;gap:6px;align-items:center;text-align:left;border:1px solid #e2e9ef;background:#fafcfd;border-radius:6px;padding:6px 7px;cursor:pointer;color:#334b5e;font-size:10px}
+.path-week-link b{color:#2b5a78}
+.path-week-link span{line-height:1.3}
+.path-week-link strong{text-align:right;color:#29485e}
+@media(max-width:1180px){.graph-layout,.path-layout{grid-template-columns:1fr}.detail,.path-detail{max-height:none;min-height:unset}.metrics-grid{grid-template-columns:1fr 1fr}.importance-main{grid-template-columns:1fr}}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.graph-layout,.path-layout{grid-template-columns:1fr}.detail,.path-detail{max-height:none;min-height:unset}.canvas-wrap{height:58vh;min-height:400px}.metrics-grid,.importance-week-grid{grid-template-columns:1fr}.importance-kpis{grid-template-columns:repeat(2,minmax(120px,1fr))}.header-note{display:none}}
+@media(max-width:520px){main{padding:12px 9px 28px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:20px}.nav button{padding:8px 9px;font-size:11px}.field,.field input,.field select{min-width:110px}.field.search{min-width:100%;}.canvas-wrap{min-height:340px;height:52vh}.heatmap{grid-template-columns:75px repeat(10,minmax(22px,1fr));gap:2px}.heatmap div{font-size:8px;padding:6px 1px}.importance-kpis{grid-template-columns:repeat(2,minmax(100px,1fr))}.week-rank-row{grid-template-columns:80px minmax(0,1fr) 42px}}
 @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.graph-layout{grid-template-columns:1fr}.detail{max-height:none;min-height:unset}.canvas-wrap{height:58vh;min-height:400px}.metrics-grid{grid-template-columns:1fr}.header-note{display:none}}
 @media(max-width:520px){main{padding:12px 9px 28px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:20px}.nav button{padding:8px 9px;font-size:11px}.field,.field input,.field select{min-width:110px}.field.search{min-width:100%;}.canvas-wrap{min-height:340px;height:52vh}.heatmap{grid-template-columns:75px repeat(10,minmax(22px,1fr));gap:2px}.heatmap div{font-size:8px;padding:6px 1px}}
 </style>
@@ -99,8 +160,8 @@ tr.data-row{cursor:pointer}tr.data-row:hover{background:#f4f8fb}
   <div class="headerline">
     <div>
       <div class="brand">Universidad de Santiago de Chile · Departamento de Ingeniería Industrial</div>
-      <h1>Explorador de grafos curriculares</h1>
-      <div class="subtitle">Ingeniería Civil Industrial · Modalidad diurna · Matriz semanal de conocimientos</div>
+      <h1>Explorador de Conocimientos Curriculares</h1>
+      <div class="subtitle">Ingeniería Civil Industrial · Modalidad diurna · Matriz semanal y rutas de aprendizaje</div>
     </div>
     <div class="header-note">Versión de consulta · datos integrados</div>
   </div>
@@ -108,15 +169,70 @@ tr.data-row{cursor:pointer}tr.data-row:hover{background:#f4f8fb}
 <main>
   <section class="stats" id="stats"></section>
   <nav class="nav" aria-label="Navegación principal">
-    <button class="active" data-tab="courses">Grafo por asignatura</button>
-    <button data-tab="weekly">Grafo semanal</button>
-    <button data-tab="explorer">Explorador de contenidos</button>
-    <button data-tab="indicators">Indicadores</button>
+    <button class="active" data-tab="importance">Importancia curricular</button>
+    <button data-tab="paths">Rutas de aprendizaje</button>
+    <button data-tab="weekly">Red global</button>
+    <button data-tab="courses">Red por asignatura</button>
+    <button data-tab="explorer">Contenidos</button>
+    <button data-tab="indicators">Indicadores por nivel</button>
   </nav>
 
-  <section class="view active" id="view-courses">
+  <section class="view active" id="view-importance">
     <div class="view-head">
-      <div><h2>Red de dependencias entre asignaturas</h2><p>Cada nodo representa una asignatura. Las flechas muestran el sentido prerrequisito → asignatura dependiente.</p></div>
+      <div><h2>Importancia estructural de asignaturas y conocimientos</h2><p>Explora qué asignaturas alcanzan más dependencias posteriores y qué semanas destacan por su peso, sus dependientes directos o su función de puente.</p></div>
+      <div class="small-muted">55 asignaturas · 935 conocimientos semanales</div>
+    </div>
+    <div class="importance-kpis" id="importanceKpis"></div>
+    <div class="importance-main">
+      <div class="panel importance-card">
+        <h3>Mapa de influencia entre asignaturas</h3>
+        <p>Cada punto representa una asignatura. El eje horizontal muestra cuántas asignaturas dependen directamente de ella; el vertical, cuántas asignaturas distintas son alcanzables directa o indirectamente. El tamaño representa los vínculos semanales intercurso.</p>
+        <svg class="importance-chart" id="importanceScatter" viewBox="0 0 860 470" role="img" aria-label="Comparación de dependencias directas y alcance curricular por asignatura"></svg>
+        <div class="level-legend" id="importanceLegend"></div>
+      </div>
+      <div class="panel importance-card">
+        <div class="rank-head"><h3>Ranking de asignaturas</h3><select id="courseRankMetric" aria-label="Ordenar ranking de asignaturas"><option value="reachableCourses">Alcance indirecto</option><option value="directCourses">Dependientes directos</option><option value="externalWeekly">Vínculos semanales intercurso</option><option value="wiAvg">Wi promedio semanal</option><option value="wiMax">Wi máximo semanal</option><option value="maxBetweenness">Intermediación máxima semanal</option></select></div>
+        <p>Las dimensiones se muestran por separado: no se combinan en una puntuación única de importancia.</p>
+        <div class="rank-table-wrap"><table class="rank-table"><thead><tr><th>#</th><th>Asignatura</th><th>Nivel</th><th>Valor</th></tr></thead><tbody id="courseRankRows"></tbody></table></div>
+      </div>
+    </div>
+    <div class="importance-week-grid">
+      <div class="panel importance-card"><h3>Semanas con mayor peso estructural (Wi)</h3><p>Alcance de conocimientos posteriores considerando la distancia de las rutas.</p><div class="week-rank-list" id="importanceTopWeight"></div></div>
+      <div class="panel importance-card"><h3>Semanas con más dependientes directos</h3><p>Conocimientos que habilitan más semanas inmediatamente posteriores.</p><div class="week-rank-list" id="importanceTopDependents"></div></div>
+      <div class="panel importance-card"><h3>Semanas con mayor intermediación</h3><p>Conocimientos que funcionan como puentes en caminos mínimos de la red.</p><div class="week-rank-list" id="importanceTopBridges"></div></div>
+    </div>
+    <div class="panel importance-card" style="margin-top:12px">
+      <h3>Conexiones entre niveles académicos</h3>
+      <p>Filas: nivel del prerrequisito. Columnas: nivel del conocimiento dependiente. Cada celda cuenta relaciones semanales entre asignaturas diferentes.</p>
+      <div class="heatmap" id="importanceLevelHeatmap"></div>
+    </div>
+    <div class="notice">Estos indicadores describen la influencia estructural dentro de las relaciones registradas. No miden por sí solos dificultad, calidad docente, horas, resultados de aprendizaje ni importancia institucional. Selecciona una asignatura en el gráfico o ranking para explorar su ruta.</div>
+  </section>
+
+  <section class="view" id="view-paths">
+    <div class="view-head">
+      <div><h2>Rutas de aprendizaje entre asignaturas</h2><p>Las asignaturas se ordenan por nivel académico. Las flechas muestran cómo un conocimiento previo habilita aprendizajes posteriores.</p></div>
+      <div class="small-muted">10 niveles representados · 155 pares dirigidos</div>
+    </div>
+    <div class="controls panel">
+      <div class="field search"><label>Buscar asignatura</label><input id="pathSearch" placeholder="Nombre o código de asignatura…"></div>
+      <label class="check"><input type="checkbox" id="pathAllEdges"> Mostrar los 155 vínculos</label>
+      <button class="btn" id="pathFit">Volver al nivel 1</button>
+    </div>
+    <div class="path-layout">
+      <div class="panel path-graph-card">
+        <div class="path-scroll" id="pathScroll"><svg class="path-svg" id="pathSvg" viewBox="0 0 1880 920" role="img" aria-label="Grafo jerárquico de dependencias por nivel académico"></svg></div>
+        <div class="path-legend"><span><i class="path-line-key"></i> Dependencia entre niveles</span><span><i class="path-line-key dashed"></i> Dependencia dentro del mismo nivel</span><span><i class="path-node-key"></i> Asignatura seleccionada</span><span>Desplázate horizontalmente para recorrer los niveles.</span></div>
+        <div class="small-muted" style="padding:8px 2px 0">La vista inicial destaca los 35 pares con mayor cantidad de relaciones semanales. Al seleccionar una asignatura se resaltan sus antecedentes y sus rutas posteriores; puedes activar los 155 vínculos.</div>
+      </div>
+      <aside class="panel path-detail" id="pathDetail"><div class="small-muted">Selecciona una asignatura para revisar sus prerrequisitos, las asignaturas que dependen de ella y sus semanas.</div></aside>
+    </div>
+    <div class="notice">La posición horizontal representa el nivel de la asignatura, no una secuencia temporal exacta entre semanas. Las flechas representan relaciones agregadas desde los prerrequisitos hacia las asignaturas dependientes; el número de relaciones semanales no equivale a horas ni intensidad pedagógica.</div>
+  </section>
+
+  <section class="view" id="view-courses">
+    <div class="view-head">
+      <div><h2>Red por asignatura</h2><p>Cada nodo representa una asignatura. Las flechas muestran el sentido prerrequisito → asignatura dependiente.</p></div>
       <div class="small-muted">55 asignaturas o alternativas · 155 pares dirigidos</div>
     </div>
     <div class="controls panel">
@@ -140,7 +256,7 @@ tr.data-row{cursor:pointer}tr.data-row:hover{background:#f4f8fb}
 
   <section class="view" id="view-weekly">
     <div class="view-head">
-      <div><h2>Red de conocimientos por semana</h2><p>Cada nodo representa una semana de una asignatura; al seleccionarlo puedes revisar contenidos, prerrequisitos y dependientes.</p></div>
+      <div><h2>Red global de conocimientos</h2><p>Cada nodo representa una semana de una asignatura; al seleccionarlo puedes revisar contenidos, prerrequisitos y dependientes.</p></div>
       <div class="small-muted">935 nodos · 1.790 relaciones</div>
     </div>
     <div class="controls panel">
@@ -153,7 +269,7 @@ tr.data-row{cursor:pointer}tr.data-row:hover{background:#f4f8fb}
       <button class="btn" id="weeklyFit">Ajustar vista</button>
       <button class="btn" id="weeklyReset">Restablecer filtros</button>
     </div>
-    <p class="small-muted filter-note">La vista inicial reúne los 727 conocimientos de la componente principal y los 56 conocimientos de las 9 componentes secundarias que sí tienen relaciones. Los 152 nodos sin relaciones se mantienen disponibles y pueden mostrarse por separado.</p>
+    <p class="small-muted filter-note">La vista inicial reúne los 727 conocimientos de la componente principal y los 56 conocimientos de las 9 componentes secundarias que sí tienen relaciones. Los 152 conocimientos sin relaciones se pueden mostrar por separado.</p>
     <div class="graph-layout">
       <div class="panel graph-card">
         <div class="canvas-wrap"><canvas id="weeklyCanvas" aria-label="Grafo dirigido de conocimientos semanales"></canvas></div>
@@ -182,12 +298,7 @@ tr.data-row{cursor:pointer}tr.data-row:hover{background:#f4f8fb}
   </section>
 
   <section class="view" id="view-indicators">
-    <div class="view-head"><div><h2>Indicadores estructurales</h2><p>Medidas calculadas sobre la red actual; no equivalen a horas ni a evaluación de calidad docente.</p></div></div>
-    <div class="metrics-grid">
-      <div class="panel metric-card"><h3>Mayores pesos estructurales</h3><div id="topWeightBars"></div></div>
-      <div class="panel metric-card"><h3>Más dependientes directos</h3><div id="topDependentBars"></div></div>
-      <div class="panel metric-card"><h3>Mayor intermediación</h3><div id="topBridgeBars"></div></div>
-    </div>
+    <div class="view-head"><div><h2>Indicadores por nivel y semana</h2><p>Tablas complementarias para examinar cómo se distribuye el peso estructural a lo largo de la malla.</p></div></div>
     <div class="panel metric-card" style="margin-top:12px">
       <h3>Relaciones entre niveles</h3>
       <p class="small-muted">Filas: nivel del prerrequisito. Columnas: nivel de la asignatura dependiente. Cada celda cuenta relaciones semanales entre asignaturas diferentes.</p>
@@ -220,11 +331,21 @@ const coursePrereqs = {};
 for(const e of DATA.courseEdges){(coursePrereqs[e.target] ||= []).push(e.source);}
 const courseEdgeByPair = Object.fromEntries(DATA.courseEdges.map(e=>[e.source+'>'+e.target,e]));
 const state = {
-  tab:'courses',
+  tab:'importance',
   course:{level:'all',query:'',allEdges:false,selected:null,camera:{zoom:1,panX:0,panY:0,needsFit:true}},
   weekly:{level:'all',course:'all',query:'',showSecondary:true,showIsolates:false,interOnly:false,selected:null,camera:{zoom:1,panX:0,panY:0,needsFit:true}},
+  paths:{query:'',allEdges:false,selected:null},
   table:{level:'all',course:'all',query:''}
 };
+const courseMetrics = (()=>{
+  const outgoing={},incoming={},externalWeekly={};
+  for(const e of DATA.courseEdges){(outgoing[e.source] ||= new Set()).add(e.target);(incoming[e.target] ||= new Set()).add(e.source);}
+  for(const e of DATA.weeklyEdges){const a=weeklyById[e.source],b=weeklyById[e.target];if(a&&b&&a.courseCode!==b.courseCode)externalWeekly[a.courseCode]=(externalWeekly[a.courseCode]||0)+1;}
+  const reachable=(start)=>{const seen=new Set(),stack=[...(outgoing[start]||[])];while(stack.length){const id=stack.pop();if(id===start||seen.has(id))continue;seen.add(id);for(const next of (outgoing[id]||[]))stack.push(next);}return seen.size;};
+  return DATA.courseNodes.map(c=>{const weeks=c.weeks.map(id=>weeklyById[id]).filter(Boolean);return {...c,directCourses:(outgoing[c.id]||new Set()).size,prerequisiteCourses:(incoming[c.id]||new Set()).size,reachableCourses:reachable(c.id),externalWeekly:externalWeekly[c.id]||0,wiAvg:Number(c.wiAvg)||0,wiMax:Number(c.wiMax)||0,maxBetweenness:Math.max(0,...weeks.map(w=>Number(w.betweenness)||0))};});
+})();
+const courseMetricsById=Object.fromEntries(courseMetrics.map(c=>[c.id,c]));
+const pathPositions=(()=>{const result={};for(let level=1;level<=10;level++){const group=DATA.courseNodes.filter(n=>n.level===level).slice().sort((a,b)=>(a.y-b.y)||a.name.localeCompare(b.name,'es'));const gap=136,cardH=64,total=(group.length-1)*gap+cardH,start=(920-total)/2+8;group.forEach((n,i)=>result[n.id]={x:26+(level-1)*185,y:start+i*gap,w:150,h:64});}return result;})();
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmt(n,d=3){return Number(n||0).toLocaleString('es-CL',{maximumFractionDigits:d});}
 function addOptions(id, values, allLabel){
@@ -238,30 +359,35 @@ function init(){
   const courses=DATA.courseNodes.slice().sort((a,b)=>a.level-b.level||a.name.localeCompare(b.name,'es')).map(n=>({value:n.id,label:n.id+' · '+n.name}));
   addOptions('weeklyCourse',courses,'Todas las asignaturas');
   addOptions('tableCourse',courses,'Todas las asignaturas');
-  $('secondaryCount').textContent=DATA.weeklyNodes.filter(n=>!n.mainComponent&&(n.inDegree+n.outDegree)>0).length;
-  $('isolateCount').textContent=DATA.weeklyNodes.filter(n=>n.inDegree+n.outDegree===0).length;
   $('stats').innerHTML=[
+    [DATA.summary.courses,'Asignaturas o alternativas'],
     [DATA.summary.weeklyNodes,'Conocimientos semanales'],
     [DATA.summary.weeklyEdges.toLocaleString('es-CL'),'Relaciones registradas'],
-    [DATA.summary.courses,'Asignaturas o alternativas'],
-    [DATA.summary.mainComponent,'Nodos en componente principal'],
-    [DATA.summary.components,'Componentes conectadas']
+    [DATA.summary.interEdges.toLocaleString('es-CL'),'Relaciones entre asignaturas'],
+    [DATA.summary.coursePairs,'Pares dirigidos de asignaturas']
   ].map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
   $('courseLegend').innerHTML=COLORS.map((c,i)=>'<span class="legend-item"><i class="dot" style="background:'+c+'"></i>Nivel '+(i+1)+'</span>').join('');
   $('weeklyLegend').innerHTML=COLORS.map((c,i)=>'<span class="legend-item"><i class="dot" style="background:'+c+'"></i>Nivel '+(i+1)+'</span>').join('')+'<span class="legend-item"><i class="edge-key"></i>Relación</span>';
+  $('secondaryCount').textContent=DATA.weeklyNodes.filter(n=>!n.mainComponent&&(n.inDegree+n.outDegree)>0).length;
+  $('isolateCount').textContent=DATA.weeklyNodes.filter(n=>n.inDegree+n.outDegree===0).length;
   document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
   bindControls();
+  renderImportance();
   renderIndicators();
   renderTable();
   renderCourseCanvas();
+  renderPathGraph();
   showCourseDetail(null);
   showWeeklyDetail(null);
-  window.addEventListener('resize',()=>{state.course.camera.needsFit=true;state.weekly.camera.needsFit=true;renderActiveCanvas();});
+  showPathDetail(null);
+  window.addEventListener('resize',()=>{state.course.camera.needsFit=true;state.weekly.camera.needsFit=true;renderActiveCanvas();if(state.tab==='paths')renderPathGraph();if(state.tab==='importance')renderImportanceScatter();});
 }
 function setTab(tab){
   state.tab=tab;
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+tab));
+  if(tab==='importance')renderImportance();
+  if(tab==='paths')renderPathGraph();
   if(tab==='courses'){state.course.camera.needsFit=true;renderCourseCanvas();}
   if(tab==='weekly'){state.weekly.camera.needsFit=true;renderWeeklyCanvas();}
   if(tab==='explorer')renderTable();
@@ -280,6 +406,15 @@ function bindControls(){
   $('weeklyInter').addEventListener('change',e=>{state.weekly.interOnly=e.target.checked;renderWeeklyCanvas();});
   $('weeklyFit').addEventListener('click',()=>{state.weekly.camera={zoom:1,panX:0,panY:0,needsFit:true};renderWeeklyCanvas();});
   $('weeklyReset').addEventListener('click',()=>{state.weekly={level:'all',course:'all',query:'',showSecondary:true,showIsolates:false,interOnly:false,selected:null,camera:{zoom:1,panX:0,panY:0,needsFit:true}};$('weeklySearch').value='';$('weeklyLevel').value='all';$('weeklyCourse').value='all';$('weeklySecondary').checked=true;$('weeklyIsolates').checked=false;$('weeklyInter').checked=false;showWeeklyDetail(null);renderWeeklyCanvas();});
+  $('courseRankMetric').addEventListener('change',renderCourseRanking);
+  $('pathSearch').addEventListener('input',e=>{state.paths.query=e.target.value.toLowerCase();renderPathGraph();});
+  $('pathAllEdges').addEventListener('change',e=>{state.paths.allEdges=e.target.checked;renderPathGraph();});
+  $('pathFit').addEventListener('click',()=>{$('pathScroll').scrollTo({left:0,top:0,behavior:'smooth'});state.paths.query='';$('pathSearch').value='';renderPathGraph();});
+  $('importanceScatter').addEventListener('click',e=>{const p=e.target.closest('[data-course-id]');if(p){setTab('paths');selectPathCourse(p.dataset.courseId);}});
+  $('courseRankRows').addEventListener('click',e=>{const r=e.target.closest('[data-course-id]');if(r){setTab('paths');selectPathCourse(r.dataset.courseId);}});
+  $('view-importance').addEventListener('click',e=>{const r=e.target.closest('[data-week-code]');if(r)goToWeek(r.dataset.weekCode);});
+  $('pathSvg').addEventListener('click',e=>{const n=e.target.closest('[data-course-id]');if(n)selectPathCourse(n.dataset.courseId);});
+  $('pathDetail').addEventListener('click',e=>{const c=e.target.closest('[data-course-id]');if(c){selectPathCourse(c.dataset.courseId);return;}const w=e.target.closest('[data-week-code]');if(w)goToWeek(w.dataset.weekCode);});
   $('tableSearch').addEventListener('input',e=>{state.table.query=e.target.value.toLowerCase();renderTable();});
   $('tableLevel').addEventListener('change',e=>{state.table.level=e.target.value;renderTable();});
   $('tableCourse').addEventListener('change',e=>{state.table.course=e.target.value;renderTable();});
@@ -301,14 +436,8 @@ function courseMatches(n){
 function visibleWeeklyNodes(){
   return DATA.weeklyNodes.filter(n=>{
     const degree=n.inDegree+n.outDegree;
-    const included=n.mainComponent||
-      (state.weekly.showSecondary&&degree>0)||
-      (state.weekly.showIsolates&&degree===0)||
-      state.weekly.course!=='all'||
-      (state.weekly.query&&weeklyMatches(n));
-    return included&&
-      (state.weekly.level==='all'||String(n.level)===state.weekly.level)&&
-      (state.weekly.course==='all'||n.courseCode===state.weekly.course);
+    const included=n.mainComponent||(state.weekly.showSecondary&&degree>0)||(state.weekly.showIsolates&&degree===0)||state.weekly.course!=='all'||(state.weekly.query&&weeklyMatches(n));
+    return included&&(state.weekly.level==='all'||String(n.level)===state.weekly.level)&&(state.weekly.course==='all'||n.courseCode===state.weekly.course);
   });
 }
 function weeklyMatches(n){
@@ -483,11 +612,9 @@ function showWeeklyDetail(id){
   const pre=n.prereqs.map(c=>weeklyById[c]).filter(Boolean);
   const deps=(dependents[id]||[]).map(c=>weeklyById[c]).filter(Boolean);
   const topics=String(n.content||'').split('•').map(s=>s.trim()).filter(Boolean);
-  const topicsHtml=topics.length>1
-    ?'<ul class="content-list">'+topics.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
-    :'<p>'+esc(topics[0]||n.content||'Sin contenidos registrados.')+'</p>';
+  const topicsHtml=topics.length>1?'<ul class="content-list">'+topics.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p>'+esc(topics[0]||n.content||'Sin contenidos registrados.')+'</p>';
   panel.innerHTML='<h3>'+esc(n.course)+'</h3><div class="sub">'+esc(n.id)+' · Semana '+n.week+'</div>'+
-    '<div class="pills"><span class="pill">Nivel '+n.level+'</span><span class="pill">Semana '+n.week+'</span><span class="pill">Wi '+fmt(n.wi,3)+'</span><span class="pill">'+esc(n.unit)+'</span></div>'+
+    '<div class="pills"><span class="pill">Nivel '+n.level+'</span><span class="pill">Semana '+n.week+'</span><span class="pill">Wi '+fmt(n.wi,3)+'</span><span class="pill">Unidad '+esc(n.unit)+'</span></div>'+
     '<div class="detail-section"><h4>Contenidos de la semana</h4>'+topicsHtml+'</div>'+
     '<div class="detail-section"><h4>Descripción</h4><p>'+esc(n.description||'No se registró una descripción independiente para este contenido.')+'</p><p><b>Unidad:</b> '+esc(n.unitName)+'</p><p><b>Versión del programa:</b> '+esc(n.programVersion||'No indicada')+'</p></div>'+
     '<div class="detail-section"><h4>Prerrequisitos conceptuales ('+pre.length+')</h4><div class="linklist">'+(pre.length?pre.map(p=>'<button class="node-link" data-week-code="'+esc(p.id)+'">'+esc(p.id)+' · '+esc(p.content)+'</button>').join(''):'<span class="small-muted">No hay prerrequisitos registrados.</span>')+'</div></div>'+
@@ -525,20 +652,76 @@ function barList(id,rows,valueKey,formatter){
 function short_name_js(name){
   const n=DATA.courseNodes.find(c=>c.name===name);return n?n.short:name;
 }
+
+function renderImportance(){
+  $('importanceKpis').innerHTML=[
+    [DATA.summary.courses,'Asignaturas o alternativas'],
+    [DATA.summary.weeklyNodes,'Conocimientos semanales'],
+    [DATA.summary.interEdges.toLocaleString('es-CL'),'Relaciones semanales intercurso'],
+    [DATA.summary.coursePairs,'Pares dirigidos entre asignaturas']
+  ].map(x=>'<div class="importance-kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  renderImportanceScatter();renderCourseRanking();
+  renderWeekRankList('importanceTopWeight',DATA.topWeight,'value',v=>fmt(v,3));
+  renderWeekRankList('importanceTopDependents',DATA.topDependents,'value',v=>Math.round(v));
+  renderWeekRankList('importanceTopBridges',DATA.topBridges,'value',v=>fmt(v,5));
+  renderLevelHeatmap('importanceLevelHeatmap');
+}
+function renderImportanceScatter(){
+  const svg=$('importanceScatter');if(!svg)return;
+  const W=860,H=470,L=76,R=28,T=28,B=62,pw=W-L-R,ph=H-T-B;
+  const maxX=Math.max(1,...courseMetrics.map(c=>c.directCourses)),maxY=Math.max(1,...courseMetrics.map(c=>c.reachableCourses));
+  const x=v=>L+(v/maxX)*pw,y=v=>T+ph-(v/maxY)*ph;
+  let h='';
+  for(let i=0;i<=5;i++){const vx=maxX*i/5,vy=maxY*i/5,xx=x(vx),yy=y(vy);h+='<line class="gridline" x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'"/><text x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end" font-size="10" fill="#64788a">'+Math.round(vy)+'</text><line class="gridline" x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+(T+ph)+'"/><text x="'+xx+'" y="'+(T+ph+19)+'" text-anchor="middle" font-size="10" fill="#64788a">'+Math.round(vx)+'</text>';}
+  h+='<line class="axis" x1="'+L+'" y1="'+(T+ph)+'" x2="'+(W-R)+'" y2="'+(T+ph)+'"/><line class="axis" x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ph)+'"/>';
+  h+='<text x="'+(L+pw/2)+'" y="'+(H-13)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#435c70">Asignaturas que dependen directamente</text><text transform="translate(18 '+(T+ph/2)+') rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#435c70">Asignaturas alcanzables directa o indirectamente</text>';
+  const labelIds=new Set(courseMetrics.slice().sort((a,b)=>b.reachableCourses-a.reachableCourses).slice(0,9).map(c=>c.id));
+  for(const c of courseMetrics){const cx=x(c.directCourses),cy=y(c.reachableCourses),r=5+Math.min(7,Math.sqrt(c.externalWeekly)*.34);const label=esc(c.short.length>20?c.short.slice(0,19)+'…':c.short);h+='<circle class="point" data-course-id="'+esc(c.id)+'" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+COLORS[c.level-1]+'"><title>'+esc(c.name)+' · Nivel '+c.level+' · '+c.directCourses+' asignaturas dependientes directas · '+c.reachableCourses+' asignaturas alcanzables · '+c.externalWeekly+' relaciones semanales intercurso</title></circle>';if(labelIds.has(c.id)){const dx=c.directCourses>=maxX-1?-8:8,anchor=dx<0?'end':'start';h+='<text x="'+(cx+dx)+'" y="'+(cy-8)+'" text-anchor="'+anchor+'" font-size="9" font-weight="650" fill="#334b5e" pointer-events="none">'+label+'</text>';}}
+  svg.innerHTML=h;
+  $('importanceLegend').innerHTML=COLORS.map((c,i)=>'<span class="legend-item"><i class="dot" style="background:'+c+'"></i>Nivel '+(i+1)+'</span>').join('');
+}
+function courseMetricValue(c,key){if(key==='reachableCourses')return c.reachableCourses;if(key==='directCourses')return c.directCourses;if(key==='externalWeekly')return c.externalWeekly;if(key==='wiAvg')return c.wiAvg;if(key==='wiMax')return c.wiMax;return c.maxBetweenness;}
+function courseMetricFormat(v,key){if(key==='wiAvg'||key==='wiMax')return fmt(v,3);if(key==='maxBetweenness')return fmt(v,5);return Math.round(v).toLocaleString('es-CL');}
+function renderCourseRanking(){
+  const key=$('courseRankMetric').value||'reachableCourses';
+  const rows=courseMetrics.slice().sort((a,b)=>courseMetricValue(b,key)-courseMetricValue(a,key)||a.level-b.level||a.name.localeCompare(b.name,'es'));
+  $('courseRankRows').innerHTML=rows.map((c,i)=>'<tr data-course-id="'+esc(c.id)+'" title="Abrir ruta de '+esc(c.name)+'"><td class="num">'+(i+1)+'</td><td><b>'+esc(c.short)+'</b><br><span class="small-muted">'+esc(c.id)+'</span></td><td class="num">'+c.level+'</td><td class="num"><b>'+courseMetricFormat(courseMetricValue(c,key),key)+'</b></td></tr>').join('');
+}
+function renderWeekRankList(id,rows,key,formatter){
+  $(id).innerHTML=rows.slice(0,8).map(r=>{const n=weeklyById[r.id];const short=n?n.courseShort:r.course;const content=n?n.content:'';return '<button class="week-rank-row" data-week-code="'+esc(r.id)+'" title="Abrir '+esc(r.id)+' · '+esc(content)+'"><b>'+esc(r.id)+'</b><span>'+esc(short)+' · S'+r.week+'</span><strong>'+formatter(r[key])+'</strong></button>';}).join('');
+}
+function renderLevelHeatmap(id){
+  const vals=DATA.levelMatrix.flatMap(r=>r.values),max=Math.max(...vals,1);let h='<div class="head"></div>'+Array.from({length:10},(_,i)=>'<div class="head">'+(i+1)+'</div>').join('');
+  for(const row of DATA.levelMatrix){h+='<div class="rowhead">Nivel '+row.level+'</div>';row.values.forEach(v=>{const alpha=.08+.78*(v/max);h+='<div title="'+v+' relaciones" style="background:rgba(47,93,124,'+alpha+');color:'+(alpha>.48?'#fff':'#20384c')+'">'+(v||'·')+'</div>';});}
+  $(id).innerHTML=h;
+}
+function routeAncestors(id){const seen=new Set(),stack=[...(coursePrereqs[id]||[])];while(stack.length){const x=stack.pop();if(seen.has(x))continue;seen.add(x);for(const p of (coursePrereqs[x]||[]))stack.push(p);}return seen;}
+function routeDescendants(id){const seen=new Set(),stack=[...(courseDependents[id]||[])];while(stack.length){const x=stack.pop();if(seen.has(x))continue;seen.add(x);for(const p of (courseDependents[x]||[]))stack.push(p);}return seen;}
+function renderPathGraph(){
+  const svg=$('pathSvg');if(!svg)return;
+  const selected=state.paths.selected,ancestors=selected?routeAncestors(selected):new Set(),descendants=selected?routeDescendants(selected):new Set(),route=new Set([...(selected?[selected]:[]),...ancestors,...descendants]),q=state.paths.query;
+  const edges=DATA.courseEdges.filter(e=>state.paths.allEdges||e.top35||(selected&&route.has(e.source)&&route.has(e.target)));
+  let h='<defs><marker id="pathArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6f8494"/></marker><marker id="pathArrowSame" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#bd8b4b"/></marker></defs>';
+  for(let level=1;level<=10;level++){const x=26+(level-1)*185;h+='<text x="'+(x+75)+'" y="35" text-anchor="middle" font-size="13" font-weight="750" fill="#405c70">Nivel '+level+'</text><line x1="'+(x-10)+'" y1="52" x2="'+(x-10)+'" y2="890" stroke="#e8eef2" stroke-dasharray="3 5"/>';}
+  for(const e of edges){const a=pathPositions[e.source],b=pathPositions[e.target];if(!a||!b)continue;const same=courseById[e.source].level===courseById[e.target].level;let d;if(same){const sy=a.y+a.h/2,ey=b.y+b.h/2;d='M '+(a.x+a.w)+' '+sy+' C '+(a.x+a.w+42)+' '+sy+', '+(b.x+b.w+42)+' '+ey+', '+(b.x+b.w)+' '+ey;}else{const sy=a.y+a.h/2,ey=b.y+b.h/2,mx=(a.x+a.w+b.x)/2;d='M '+(a.x+a.w)+' '+sy+' C '+mx+' '+sy+', '+mx+' '+ey+', '+b.x+' '+ey;}
+    const active=selected&&route.has(e.source)&&route.has(e.target);const cls='path-edge'+(same?' same-level':'')+(active?' route':'');const opacity=selected?(active?'.96':'.07'):(e.top35?'.48':'.12');h+='<path class="'+cls+'" d="'+d+'" style="opacity:'+opacity+';stroke-width:'+(1.05+Math.sqrt(e.count)*.18)+'"><title>'+esc(courseById[e.source].name)+' → '+esc(courseById[e.target].name)+' · '+e.count+' relaciones semanales</title></path>';}
+  for(const c of DATA.courseNodes){const p=pathPositions[c.id],isSelected=c.id===selected,isAnc=ancestors.has(c.id),isDesc=descendants.has(c.id),matches=!q||(c.name+' '+c.id+' '+c.short).toLowerCase().includes(q);let opacity=matches?1:.18;if(selected)opacity=route.has(c.id)?1:.18;const fill=isSelected?'#fff0d8':isAnc?'#eaf2fa':isDesc?'#e9f5ef':'#fff';const stroke=isSelected?'#d58a2a':isAnc?'#4e83ae':isDesc?'#25916d':COLORS[c.level-1];const label=esc(c.short.length>22?c.short.slice(0,21)+'…':c.short);h+='<g class="path-node'+(isSelected?' selected':'')+'" data-course-id="'+esc(c.id)+'" opacity="'+opacity+'"><title>'+esc(c.name)+' · Nivel '+c.level+'</title><rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="7" fill="'+fill+'" stroke="'+stroke+'"/><text x="'+(p.x+p.w/2)+'" y="'+(p.y+25)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#243e52">'+label+'</text><text x="'+(p.x+p.w/2)+'" y="'+(p.y+44)+'" text-anchor="middle" font-size="9" fill="#6c7e8c">'+esc(c.id)+'</text></g>';}
+  svg.innerHTML=h;
+}
+function selectPathCourse(id){if(!courseById[id])return;state.paths.selected=id;showPathDetail(id);renderPathGraph();const p=pathPositions[id];if(p){const sc=$('pathScroll');const target=Math.max(0,p.x-180);sc.scrollTo({left:target,behavior:'smooth'});}}
+function showPathDetail(id){
+  const panel=$('pathDetail');if(!id){panel.innerHTML='<div class="small-muted">Selecciona una asignatura para revisar sus prerrequisitos, las asignaturas que dependen de ella y sus semanas. Las flechas muestran la dirección prerrequisito → asignatura dependiente.</div>';return;}
+  const c=courseById[id],m=courseMetricsById[id];if(!c||!m)return;
+  const pre=[...new Set(coursePrereqs[id]||[])].map(x=>courseById[x]).filter(Boolean),deps=[...new Set(courseDependents[id]||[])].map(x=>courseById[x]).filter(Boolean),weeks=c.weeks.map(x=>weeklyById[x]).filter(Boolean);
+  const courseButtons=(rows)=>rows.length?rows.map(x=>'<button class="path-course-link" data-course-id="'+esc(x.id)+'">'+esc(x.id)+' · '+esc(x.name)+' · Nivel '+x.level+'</button>').join(''):'<span class="small-muted">No hay relaciones directas registradas.</span>';
+  panel.innerHTML='<h3>'+esc(c.name)+'</h3><div class="sub">Código '+esc(c.id)+' · Nivel '+c.level+'</div><div class="metric-pills"><span>'+m.directCourses+' asignaturas dependientes directas</span><span>'+m.reachableCourses+' asignaturas alcanzables</span><span>Wi prom. '+fmt(m.wiAvg,3)+'</span><span>Wi máx. '+fmt(m.wiMax,3)+'</span></div>'+
+  '<div class="detail-section"><h4>Antecedentes directos ('+pre.length+')</h4><div class="path-course-list">'+courseButtons(pre)+'</div></div>'+
+  '<div class="detail-section"><h4>Asignaturas dependientes directas ('+deps.length+')</h4><div class="path-course-list">'+courseButtons(deps)+'</div></div>'+
+  '<div class="detail-section"><h4>Semanas de la asignatura ('+weeks.length+')</h4><div class="path-week-list">'+weeks.map(w=>'<button class="path-week-link" data-week-code="'+esc(w.id)+'"><b>'+esc(w.id)+'</b><span>'+esc(w.content)+'</span><strong>Wi '+fmt(w.wi,2)+'</strong></button>').join('')+'</div></div>'+
+  '<div class="detail-section"><h4>Alcance en la red semanal</h4><p>'+m.reachableCourses+' asignaturas distintas son alcanzables en la red agregada. Desde las semanas de esta asignatura se alcanzan '+c.reach+' conocimientos semanales posteriores.</p><p class="small-muted">Las métricas resumen relaciones registradas; no representan horas, calidad ni valor académico absoluto.</p></div>';
+}
 function renderIndicators(){
-  barList('topWeightBars',DATA.topWeight,'value',v=>fmt(v,3));
-  barList('topDependentBars',DATA.topDependents,'value',v=>Math.round(v));
-  barList('topBridgeBars',DATA.topBridges,'value',v=>fmt(v,5));
-  const vals=DATA.levelMatrix.flatMap(r=>r.values),max=Math.max(...vals,1);
-  let h='<div class="head"></div>'+Array.from({length:10},(_,i)=>'<div class="head">'+(i+1)+'</div>').join('');
-  for(const row of DATA.levelMatrix){
-    h+='<div class="rowhead">Nivel '+row.level+'</div>';
-    row.values.forEach(v=>{
-      const alpha=.08+.78*(v/max);
-      h+='<div title="'+v+' relaciones" style="background:rgba(47,93,124,'+alpha+');color:'+(alpha>.48?'#fff':'#20384c')+'">'+(v||'·')+'</div>';
-    });
-  }
-  $('levelHeatmap').innerHTML=h;
+  renderLevelHeatmap('levelHeatmap');
   $('weightHead').innerHTML='<tr><th>Nivel</th>'+Array.from({length:17},(_,i)=>'<th>S'+(i+1)+'</th>').join('')+'</tr>';
   $('weightBody').innerHTML=DATA.weightMatrix.map(r=>'<tr><td><b>Nivel '+r.level+'</b></td>'+r.values.map(v=>'<td class="num">'+fmt(v,2)+'</td>').join('')+'</tr>').join('');
 }
