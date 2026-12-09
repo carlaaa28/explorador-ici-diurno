@@ -409,7 +409,7 @@ function bindControls(){
   $('courseRankMetric').addEventListener('change',renderCourseRanking);
   $('pathSearch').addEventListener('input',e=>{state.paths.query=e.target.value.toLowerCase();renderPathGraph();});
   $('pathAllEdges').addEventListener('change',e=>{state.paths.allEdges=e.target.checked;renderPathGraph();});
-  $('pathFit').addEventListener('click',()=>{$('pathScroll').scrollTo({left:0,top:0,behavior:'smooth'});state.paths.query='';$('pathSearch').value='';renderPathGraph();});
+  $('pathFit').addEventListener('click',()=>{$('pathScroll').scrollTo({left:0,top:0,behavior:'smooth'});state.paths.query='';state.paths.selected=null;$('pathSearch').value='';showPathDetail(null);renderPathGraph();});
   $('importanceScatter').addEventListener('click',e=>{const p=e.target.closest('[data-course-id]');if(p){setTab('paths');selectPathCourse(p.dataset.courseId);}});
   $('courseRankRows').addEventListener('click',e=>{const r=e.target.closest('[data-course-id]');if(r){setTab('paths');selectPathCourse(r.dataset.courseId);}});
   $('view-importance').addEventListener('click',e=>{const r=e.target.closest('[data-week-code]');if(r)goToWeek(r.dataset.weekCode);});
@@ -628,7 +628,8 @@ function selectWeekly(id){
 }
 function goToWeek(id){
   setTab('weekly');state.weekly.selected=id;state.weekly.level='all';state.weekly.course='all';state.weekly.query='';
-  $('weeklyLevel').value='all';$('weeklyCourse').value='all';$('weeklySearch').value='';
+  const node=weeklyById[id];if(node&&node.inDegree+node.outDegree===0)state.weekly.showIsolates=true;
+  $('weeklyLevel').value='all';$('weeklyCourse').value='all';$('weeklySearch').value='';$('weeklyIsolates').checked=state.weekly.showIsolates;
   state.weekly.camera.needsFit=true;showWeeklyDetail(id);renderWeeklyCanvas();
 }
 function renderTable(){
@@ -703,7 +704,7 @@ function renderPathGraph(){
   const edges=DATA.courseEdges.filter(e=>state.paths.allEdges||e.top35||(selected&&route.has(e.source)&&route.has(e.target)));
   let h='<defs><marker id="pathArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6f8494"/></marker><marker id="pathArrowSame" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#bd8b4b"/></marker></defs>';
   for(let level=1;level<=10;level++){const x=26+(level-1)*185;h+='<text x="'+(x+75)+'" y="35" text-anchor="middle" font-size="13" font-weight="750" fill="#405c70">Nivel '+level+'</text><line x1="'+(x-10)+'" y1="52" x2="'+(x-10)+'" y2="890" stroke="#e8eef2" stroke-dasharray="3 5"/>';}
-  for(const e of edges){const a=pathPositions[e.source],b=pathPositions[e.target];if(!a||!b)continue;const same=courseById[e.source].level===courseById[e.target].level;let d;if(same){const sy=a.y+a.h/2,ey=b.y+b.h/2;d='M '+(a.x+a.w)+' '+sy+' C '+(a.x+a.w+42)+' '+sy+', '+(b.x+b.w+42)+' '+ey+', '+(b.x+b.w)+' '+ey;}else{const sy=a.y+a.h/2,ey=b.y+b.h/2,mx=(a.x+a.w+b.x)/2;d='M '+(a.x+a.w)+' '+sy+' C '+mx+' '+sy+', '+mx+' '+ey+', '+b.x+' '+ey;}
+  for(const e of edges){const a=pathPositions[e.source],b=pathPositions[e.target];if(!a||!b)continue;const same=courseById[e.source].level===courseById[e.target].level;let d;if(same){const sy=a.y+a.h/2,ey=b.y+b.h/2;d='M '+a.x+' '+sy+' C '+(a.x-42)+' '+sy+', '+(b.x-42)+' '+ey+', '+b.x+' '+ey;}else{const sy=a.y+a.h/2,ey=b.y+b.h/2,mx=(a.x+a.w+b.x)/2;d='M '+(a.x+a.w)+' '+sy+' C '+mx+' '+sy+', '+mx+' '+ey+', '+b.x+' '+ey;}
     const active=selected&&route.has(e.source)&&route.has(e.target);const cls='path-edge'+(same?' same-level':'')+(active?' route':'');const opacity=selected?(active?'.96':'.07'):(e.top35?'.48':'.12');h+='<path class="'+cls+'" d="'+d+'" style="opacity:'+opacity+';stroke-width:'+(1.05+Math.sqrt(e.count)*.18)+'"><title>'+esc(courseById[e.source].name)+' → '+esc(courseById[e.target].name)+' · '+e.count+' relaciones semanales</title></path>';}
   for(const c of DATA.courseNodes){const p=pathPositions[c.id],isSelected=c.id===selected,isAnc=ancestors.has(c.id),isDesc=descendants.has(c.id),matches=!q||(c.name+' '+c.id+' '+c.short).toLowerCase().includes(q);let opacity=matches?1:.18;if(selected)opacity=route.has(c.id)?1:.18;const fill=isSelected?'#fff0d8':isAnc?'#eaf2fa':isDesc?'#e9f5ef':'#fff';const stroke=isSelected?'#d58a2a':isAnc?'#4e83ae':isDesc?'#25916d':COLORS[c.level-1];const label=esc(c.short.length>22?c.short.slice(0,21)+'…':c.short);h+='<g class="path-node'+(isSelected?' selected':'')+'" data-course-id="'+esc(c.id)+'" opacity="'+opacity+'"><title>'+esc(c.name)+' · Nivel '+c.level+'</title><rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="7" fill="'+fill+'" stroke="'+stroke+'"/><text x="'+(p.x+p.w/2)+'" y="'+(p.y+25)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#243e52">'+label+'</text><text x="'+(p.x+p.w/2)+'" y="'+(p.y+44)+'" text-anchor="middle" font-size="9" fill="#6c7e8c">'+esc(c.id)+'</text></g>';}
   svg.innerHTML=h;
